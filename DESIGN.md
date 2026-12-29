@@ -26,7 +26,7 @@ All page text is at least 7:1 against its background; the accent is at least 5:1
 One primary button per section; the rest are outlined. Buttons are 48px high with a 3px accent focus ring.
 
 ## Imagery
-Sous Chef screens come from its Google Play listing. WanderStories and the job digest are illustrations; travel photos are from Unsplash. Link previews use `img/share.png` (1200 x 630).
+Sous Chef screens come from its Google Play listing. Odysseus screens are the real interface with sample jobs. WanderStories is an illustration; travel photos are from Unsplash. Link previews use `img/share.png` (1200 x 630).
 
 ## Content
 Say what each project does and show verified numbers. No code links or architecture.
