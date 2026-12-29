@@ -1,6 +1,6 @@
 # Portfolio design
 
-White page, near-black ink, and two full-width colour fields taken from the apps themselves. The projects supply the colour; everything else stays quiet. This direction comes from the two apps' own theme files, not from a survey of other sites.
+White page, near-black ink, and full-width colour fields: two taken from the apps themselves, and one blue for AI agent work. The projects supply the colour; everything else stays quiet. This direction comes from the two apps' own theme files, not from a survey of other sites.
 
 ## Colour
 | Token | Light | Dark | Role |
@@ -11,6 +11,7 @@ White page, near-black ink, and two full-width colour fields taken from the apps
 | `--line` | #dedbe2 | #37333d | rules |
 | `--chef` | #ffd54f | same | Sous Chef band (`kSousChefPrimaryYellow`) |
 | `--wander` | #3b3050 | same | WanderStories band (`twilight`) |
+| `.agent` | #1d4ed8 | same | Job Search Agent band and email |
 | `--clay` | #b5654b | same | WanderStories buttons inside the mock-ups |
 
 Text on yellow is always #17141c; text on twilight is always #fbf6ef.

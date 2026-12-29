@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sanjay Nagaraj</title>
-<meta name="claude:search" content="Personal portfolio of a software engineer who builds Android apps and AI features. Opens with a portrait and shows two apps, Sous Chef AI and WanderStories, as phone mock-ups on yellow and dusk-purple bands, then work experience, more projects, skills and contact links. A clean one-page developer portfolio website.">
-<meta name="description" content="Sanjay Nagaraj is a software engineer in Seattle building Android apps and the AI inside them. Sous Chef AI, WanderStories, and work at Amazon and Homes.com.">
+<meta name="claude:search" content="Personal portfolio of a software engineer who builds AI agents, backends and mobile apps. Opens with a portrait, then features Sous Chef AI, a job search agent and WanderStories on yellow, blue and dusk-purple bands, then work experience, more projects, skills and contact links. A clean one-page developer portfolio website.">
+<meta name="description" content="Sanjay Nagaraj is a software engineer in Seattle building AI agents, backends and mobile apps, with experience at Amazon and Homes.com.">
 <meta property="og:title" content="Sanjay Nagaraj, software engineer">
-<meta property="og:description" content="Android apps and the AI inside them.">
+<meta property="og:description" content="AI agents, backends and mobile apps.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://sanjayn2096.github.io/">
 <meta property="og:image" content="https://sanjayn2096.github.io/img/share.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="I build Android apps and the AI inside them. Sanjay Nagaraj, with Sous Chef AI and WanderStories on two phones.">
+<meta property="og:image:alt" content="I build AI agents, backends and mobile apps. Sanjay Nagaraj, with Sous Chef AI on a phone and a Job Search Agent email.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23ffd54f' d='M0 0h16v32H0z'/%3E%3Cpath fill='%233b3050' d='M16 0h16v32H16z'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css">
@@ -29,8 +29,8 @@
 <section class="hero">
   <div class="intro">
     <img class="me" src="img/sanjay.jpg" alt="Sanjay Nagaraj" width="480" height="480">
-    <h1>I build Android apps and the AI inside them.</h1>
-    <p>I’m a software engineer in Seattle with more than six years across mobile, cloud and AI, including Fire TV at <a href="#amazon">Amazon</a> and the AI search agent at <a href="#homes">Homes.com</a>.</p>
+    <h1>I build AI agents, backends and mobile apps.</h1>
+    <p>I’m a software engineer in Seattle with more than six years across AI, cloud and mobile. I owned the AI search agent at <a href="#homes">Homes.com</a>, and built Fire TV features and full-stack platforms at <a href="#amazon">Amazon</a>.</p>
     <p class="acts"><a class="btn" href="#work">See my work</a><a class="btn line" href="Sanjay-Nagaraj-Resume.pdf">Resume</a><a class="btn line" href="https://github.com/sanjayn2096">GitHub</a><a class="btn line" href="https://www.linkedin.com/in/sanjay2096">LinkedIn</a></p>
   </div>
   <div class="field chef">
@@ -38,17 +38,19 @@
       <img class="cap" src="img/souschef-recipe.jpg" alt="Sous Chef AI recipe screen: ginger-turmeric chicken stir-fry with nutrition, servings and ingredients" width="809" height="1750">
     </div>
   </div>
-  <div class="field wander">
-    <div class="phone" role="img" aria-label="WanderStories journeys screen with a globe and a list of trips">
-      <div class="screen ws" aria-hidden="true">
-        <div class="pad">
-          <small class="rose">Your journeys</small>
-          <b class="t serif">14 places, 2 stories</b>
-          <small>Built from 212 photos</small>
-          <img class="globe" src="img/globe.svg" alt="">
-          <div class="trip"><img src="img/porto.jpg" alt=""><span><b>Lisbon → Porto</b><small>May 2026 · 128 photos</small></span></div>
-          <div class="trip"><img src="img/rome.jpg" alt=""><span><b>Rome → Athens</b><small>Oct 2025 · 84 photos</small></span></div>
-        </div>
+  <div class="field agent">
+    <div class="mailcard" role="img" aria-label="Sample Job Search Agent email with ranked job matches, a suggested resume edit and a drafted message">
+      <div aria-hidden="true">
+        <small>Today, 8:00 AM</small>
+        <b class="t">Job digest: 10 matches</b>
+        <div class="match"><span><b>Senior Backend Engineer</b><small>Northwind, Seattle</small></span><b>92%</b></div>
+        <div class="match"><span><b>AI Platform Engineer</b><small>Contoso, Remote</small></span><b>88%</b></div>
+        <div class="match"><span><b>Staff Android Engineer</b><small>Fabrikam, Seattle</small></span><b>85%</b></div>
+        <b class="sub">Suggested resume edit</b>
+        <p><s>Worked on internal tools</s><br><ins>Built an onboarding platform in Spring Boot and React</ins></p>
+        <b class="sub">Drafted for the hiring manager</b>
+        <p>Hi Maya, I saw the backend role on your team. I’ve spent six years building platforms like it.</p>
+        <span class="ok">Approve and prepare application</span>
       </div>
     </div>
   </div>
@@ -75,8 +77,26 @@
   </div>
 </article>
 
-<article class="band wander">
+<article class="band agent">
   <div class="in flip">
+    <div class="copy">
+      <h2>Job Search Agent</h2>
+      <p class="lead">An AI agent that searches for jobs every morning and emails you the best matches, with the application work already started.</p>
+      <dl>
+        <dt>Ranks you can trust</dt><dd>Filtering and scoring are ordinary Python, so the results are repeatable and can be tested without a model.</dd>
+        <dt>Does the follow-up</dt><dd>For each top job it suggests resume edits, finds a recruiter and a hiring manager, and drafts a short email to each.</dd>
+        <dt>Leaves the decision to you</dt><dd>One click prepares the application package. It never applies on its own.</dd>
+      </dl>
+      <h3>How it’s built</h3>
+      <p>Two LangGraph graphs behind a FastAPI service: a fast one for live searches and a thorough one for the daily run. The core logic is kept apart from the model, job board and email providers, so each can be swapped. It also runs as an MCP server, so Claude can use it as a tool. Hosted on Railway.</p>
+      <p class="acts"><a class="btn" href="https://github.com/sanjayn2096/JobSearchAgent">Job Search Agent code</a></p>
+    </div>
+    <figure><ol class="graph"><li class="model"><b>Read the request</b><span>Model</span></li><li class="code"><b>Search job boards</b><span>Code</span></li><li class="code"><b>Filter, score and rank</b><span>Code</span><small>Fewer than three matches? Loosen the search and try again, twice at most.</small></li><li class="model"><b>Suggest resume edits</b><span>Model</span></li><li class="code"><b>Find the recruiter and manager</b><span>Code</span></li><li class="model"><b>Draft outreach</b><span>Model</span></li><li class="code"><b>Email the digest</b><span>Code</span></li></ol><figcaption>Main steps of the daily run, and which use a language model</figcaption></figure>
+  </div>
+</article>
+
+<article class="band wander">
+  <div class="in">
     <div class="copy">
       <h2>WanderStories</h2>
       <p class="lead">Your camera roll already knows where you went. This app turns it into a written travel story. In development for iOS and Android.</p>
@@ -136,20 +156,26 @@
 
 <section class="band rule">
   <div class="in one">
-    <h2>Also on my GitHub</h2>
-    <div class="two">
+    <h2>More agents and backends</h2>
+    <div class="three">
       <article>
-        <h3>Job Search Agent</h3>
-        <p>Every morning it searches job boards, ranks the matches against your resume, and emails you the best ones with suggested resume edits and draft outreach.</p>
-        <ol class="flow"><li>Read the request</li><li>Search</li><li>Filter and score</li><li>Suggest edits</li><li>Email digest</li></ol>
-        <p>Filtering and scoring are ordinary Python, so the ranking can be tested without a model. Too few results? The graph loosens the search and tries again. It also runs as an MCP server, so Claude can call it.</p>
-        <p class="tech">Python, FastAPI, LangGraph, MCP, Railway</p>
-        <a class="go" href="https://github.com/sanjayn2096/JobSearchAgent">Job Search Agent code</a>
+        <h3>Data Analytics Agent</h3>
+        <p>Upload a CSV, Excel, JSON or Parquet file and get back a dashboard with charts and written insights.</p>
+        <p>Rules decide which charts are valid, and the model picks from that list by number. It can’t invent a column or compute a statistic.</p>
+        <p class="tech">Python, FastAPI, LangGraph, pandas, Plotly</p>
+        <a class="go" href="https://github.com/sanjayn2096/DataAnalyticsAgent">Data Analytics Agent code</a>
+      </article>
+      <article>
+        <h3>Reddit Problem Scout</h3>
+        <p>Enter a topic and it finds the problems people complain about most on Reddit, ranked by how many seem affected.</p>
+        <p>Search, filtering, clustering and the web page all run in a single serverless function.</p>
+        <p class="tech">TypeScript, Supabase Edge Functions</p>
+        <a class="go" href="https://github.com/sanjayn2096/reddit-problem-scout">Problem Scout code</a>
       </article>
       <article>
         <h3>Servoo</h3>
-        <p>A restaurant point-of-sale app for taking orders and running the kitchen, designed to work on phones with modest hardware.</p>
-        <p>I designed and built the backend, which covers staff accounts, menus and orders.</p>
+        <p>A restaurant point-of-sale app for taking orders and running the kitchen, designed for phones with modest hardware.</p>
+        <p>I designed and built the backend: a REST API for staff accounts, restaurants, menus and live order status.</p>
         <p class="tech">Python, Flask</p>
         <a class="go" href="https://github.com/sanjayn2096/ServooBackend">Servoo code</a>
       </article>
@@ -161,10 +187,10 @@
   <div class="in one">
     <h2>Skills and education</h2>
     <dl class="skills">
-      <dt>Mobile</dt><dd>Kotlin, Java, Jetpack Compose, Flutter, React Native, MVVM, MVI</dd>
-      <dt>AI</dt><dd>LangGraph, RAG pipelines, Pinecone, Claude, OpenAI, Gemini, TensorFlow</dd>
+      <dt>AI</dt><dd>LangGraph, MCP, RAG pipelines, Pinecone, Claude, OpenAI, Gemini, TensorFlow</dd>
       <dt>Backend</dt><dd>Python, TypeScript, C++, Spring Boot, FastAPI, Flask, Node.js, Postgres, REST, GraphQL</dd>
       <dt>Cloud</dt><dd>AWS (ECS, Lambda, API Gateway, S3, DynamoDB), Google Cloud, Firebase, Supabase</dd>
+      <dt>Mobile</dt><dd>Kotlin, Java, Jetpack Compose, Flutter, React Native, MVVM, MVI</dd>
       <dt>Education</dt><dd>M.S. Computer Engineering, Stony Brook University, 2019<br>B.Tech Electronics and Communication, PES University, 2018</dd>
       <dt>Certificates</dt><dd>Developing Generative AI Applications, IBM, 2026<br>Machine Learning, Stanford University, 2019</dd>
     </dl>
@@ -174,9 +200,9 @@
 
 <footer class="band chef" id="contact">
   <div class="in one">
-    <h2>Let’s talk about mobile, Android or AI products</h2>
+    <h2>Let’s talk about AI, backend or mobile work</h2>
     <p class="acts"><a class="btn mail" href="mailto:sanjayn96.official@gmail.com">sanjayn96.official@gmail.com</a><a class="btn line" href="https://www.linkedin.com/in/sanjay2096">LinkedIn</a><a class="btn line" href="https://github.com/sanjayn2096">GitHub</a><a class="btn line" href="Sanjay-Nagaraj-Resume.pdf">Resume</a></p>
-    <p class="note">Sanjay Nagaraj, Seattle. The Sous Chef AI screens are from its Google Play listing. The WanderStories screens are illustrations based on the app’s design, with sample trips and stock photos from Unsplash.</p>
+    <p class="note">Sanjay Nagaraj, Seattle. The Sous Chef AI screens are from its Google Play listing. The WanderStories screen and the job digest are illustrations with sample content and stock photos from Unsplash.</p>
   </div>
 </footer>
 </body>
