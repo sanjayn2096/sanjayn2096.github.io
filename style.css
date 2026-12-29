@@ -68,6 +68,7 @@ header nav{display:flex;gap:24px}header a:hover{color:var(--accent)}
 .skills{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.4fr);gap:18px 40px}.skills dt{font-weight:600}
 figure{margin:0}figcaption{color:var(--soft);font-size:15px;text-align:center;margin-top:16px}
 #homes,#amazon{scroll-margin-top:32px}
+.where dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 28px;margin-top:12px}.where dt{font-weight:600}
 .note{color:var(--soft);font-size:15px;max-width:60ch}
 
 @media(max-width:1000px){
