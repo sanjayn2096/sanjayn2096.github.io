@@ -12,7 +12,7 @@ Both are self-hosted. The illustrated app screens use the same two.
 | Token | Light | Dark | Role |
 |---|---|---|---|
 | `--bg` | #fafaf7 | #17181b | page |
-| `--panel` | #f0f0eb | #1f2125 | alternate sections, hero panels |
+| `--panel` | #f0f0eb | #1f2125 | alternate sections |
 | `--card` | #ffffff | #2a2c31 | spare card surface |
 | `--ink` | #18191c | #f3f3f0 | text, secondary button outline |
 | `--soft` | #46484f | #c6c7cc | secondary text |
