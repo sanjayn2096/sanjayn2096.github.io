@@ -74,13 +74,12 @@ figure{margin:0}figcaption{color:var(--soft);font-size:15px;text-align:center;ma
 }
 @media(max-width:1000px){.three{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:680px){
-figure .shot{width:100%;box-shadow:0 16px 40px -24px #0008}
-.band{padding-block:44px}.rule{padding-top:0}.rule .in{padding-top:44px}.in{gap:28px}.copy{gap:14px}.copy dd{padding-bottom:10px}.copy dt{padding-top:10px}.in .phone{zoom:.8}.job+.job{padding-top:28px}.intro{gap:18px}.acts{gap:8px}.btn{padding-inline:16px}
+body{font-size:16px;line-height:1.5}.band{padding-block:44px}.rule{padding-top:0}.rule .in{padding-top:44px}.in{gap:28px}.copy{gap:14px}.copy dd{padding-bottom:10px}.copy dt{padding-top:10px}.in .phone{zoom:.8}.job+.job{padding-top:28px}.intro{gap:18px}.acts{gap:8px}.btn{padding-inline:16px}
 .three,.job,.skills,.copy dl{grid-template-columns:minmax(0,1fr)}
 .copy dt{border:0;padding-bottom:0}.copy dd{padding-top:4px}.skills{gap:2px}.skills dd{margin-bottom:16px}
 .figs{grid-template-columns:minmax(0,1fr);gap:20px}
 .me{width:84px;height:84px}.intro{padding-top:20px}
-.field{height:310px;padding-inline:0}.field .phone{width:280px;max-width:none;zoom:.62}.field .shot{width:calc(100% - 24px);margin-left:4px}
+.field{height:310px;padding-inline:0}.field .phone{width:280px;max-width:none;zoom:.62}.field .shot{width:calc(100% - 24px)}
 }
 @media(max-width:400px){header nav{gap:18px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
