@@ -39,17 +39,15 @@
     </div>
   </div>
   <div class="field">
-    <div class="mailcard" role="img" aria-label="Sample Job Search Agent email with ranked job matches, a suggested resume edit and a drafted message">
+    <div class="mailcard" role="img" aria-label="Sample Job Search Agent email with ranked job matches">
       <div aria-hidden="true">
         <small>Today, 8:00 AM</small>
         <b class="t">Job digest: 10 matches</b>
         <div class="match"><span><b>Senior Backend Engineer</b><small>Northwind, Seattle</small></span><b>92%</b></div>
         <div class="match"><span><b>AI Platform Engineer</b><small>Contoso, Remote</small></span><b>88%</b></div>
         <div class="match"><span><b>Staff Android Engineer</b><small>Fabrikam, Seattle</small></span><b>85%</b></div>
-        <b class="sub">Suggested resume edit</b>
-        <p><s>Worked on internal tools</s><br><ins>Built an onboarding platform in Spring Boot and React</ins></p>
-        <b class="sub">Drafted for the hiring manager</b>
-        <p>Hi Maya, I saw the backend role on your team. I’ve spent six years building platforms like it.</p>
+        <div class="match"><span><b>Full Stack Engineer</b><small>Fourth Coffee, Remote</small></span><b>83%</b></div>
+        <div class="match"><span><b>Machine Learning Engineer</b><small>Litware, Bellevue</small></span><b>81%</b></div>
         <span class="ok">Approve and prepare application</span>
       </div>
     </div>
@@ -61,14 +59,13 @@
   <div class="in">
     <div class="copy">
       <h2>Sous Chef AI</h2>
-      <p class="lead">Photograph your fridge, and it tells you what to cook. Live on Google Play with more than 1,000 downloads.</p>
+      <p class="lead">Photograph your fridge, and it tells you what to cook.</p>
+      <p class="stat"><b>1,000+</b> downloads on Google Play</p>
       <dl>
         <dt>Finds dinner in what you have</dt><dd>A pantry photo becomes a checked ingredient list, then recipes that respect your diet, allergies and favorite cuisines.</dd>
         <dt>Collects recipes from anywhere</dt><dd>Paste a link or text, or photograph a cookbook page. Each one becomes a structured recipe you can save.</dd>
         <dt>Carries on to the table</dt><dd>Meal plans, grocery lists and a step-by-step cook mode, with a recipe assistant for questions on the way.</dd>
       </dl>
-      <h3>How it’s built</h3>
-      <p>An agentic workflow in LangGraph, with retrieval over Pinecone, tailors the suggestions. The client is Flutter in MVVM with a repository layer, saving locally in Hive and syncing through Firebase on Google Cloud. An earlier version is native Android in Kotlin.</p>
       <p class="acts"><a class="btn" href="https://play.google.com/store/apps/details?id=com.sunj.souschefai">Get it on Google Play</a></p>
     </div>
     <div class="phone">
@@ -83,15 +80,24 @@
       <h2>Job Search Agent</h2>
       <p class="lead">An AI agent that searches for jobs every morning and emails you the best matches, with the application work already started.</p>
       <dl>
-        <dt>Ranks you can trust</dt><dd>Filtering and scoring are ordinary Python, so the results are repeatable and can be tested without a model.</dd>
+        <dt>Finds the right jobs</dt><dd>Say what you want in plain words, such as role, city and salary. It searches the job boards and ranks what fits your resume.</dd>
         <dt>Does the follow-up</dt><dd>For each top job it suggests resume edits, finds a recruiter and a hiring manager, and drafts a short email to each.</dd>
         <dt>Leaves the decision to you</dt><dd>One click prepares the application package. It never applies on its own.</dd>
       </dl>
-      <h3>How it’s built</h3>
-      <p>Two LangGraph graphs behind a FastAPI service: a fast one for live searches and a thorough one for the daily run. The core logic is kept apart from the model, job board and email providers, so each can be swapped. It also runs as an MCP server, so Claude can use it as a tool. Hosted on Railway.</p>
-      <p class="acts"><a class="btn" href="https://github.com/sanjayn2096/JobSearchAgent">Job Search Agent code</a></p>
     </div>
-    <figure><ol class="graph"><li class="model"><b>Read the request</b><span>Model</span></li><li class="code"><b>Search job boards</b><span>Code</span></li><li class="code"><b>Filter, score and rank</b><span>Code</span><small>Fewer than three matches? Loosen the search and try again, twice at most.</small></li><li class="model"><b>Suggest resume edits</b><span>Model</span></li><li class="code"><b>Find the recruiter and manager</b><span>Code</span></li><li class="model"><b>Draft outreach</b><span>Model</span></li><li class="code"><b>Email the digest</b><span>Code</span></li></ol><figcaption>Main steps of the daily run, and which use a language model</figcaption></figure>
+    <figure><div class="mailcard" role="img" aria-label="Sample email section for one job, with a suggested resume edit and two drafted messages">
+      <div aria-hidden="true">
+        <small>Match 1 of 10</small>
+        <b class="t">Senior Backend Engineer</b>
+        <small>Northwind, Seattle · 92% fit</small>
+        <b class="sub">Suggested resume edit</b>
+        <p><s>Worked on internal tools</s><br><ins>Built an onboarding platform that cut setup from months to weeks</ins></p>
+        <b class="sub">To the hiring manager</b>
+        <p>Hi Maya, I saw the backend role on your team. I’ve spent six years building platforms like it.</p>
+        <b class="sub">To the recruiter</b>
+        <p>Hi Sam, I’d love to be considered for the Senior Backend role. Could we talk this week?</p>
+      </div>
+    </div><figcaption>Sample email</figcaption></figure>
   </div>
 </article>
 
@@ -103,11 +109,8 @@
       <dl>
         <dt>Rebuilds the trip</dt><dd>It reads the time and place of each photo, groups them into trips, days and stops, and traces the route on a live map.</dd>
         <dt>Writes it in your voice</dt><dd>Pick one of six tones or give it samples of your own writing. You can edit every story before sharing it.</dd>
-        <dt>Keeps photos on the phone</dt><dd>Stories are written from metadata. If you opt in to photo captions, at most six shrunken images per trip are sent.</dd>
+        <dt>Keeps photos on the phone</dt><dd>Stories are written from dates and places, not your pictures. Sharing a few photos for richer captions is up to you.</dd>
       </dl>
-      <h3>How it’s built</h3>
-      <p>React Native and Expo in TypeScript, on Supabase for sign-in, Postgres and three Edge Functions. Plain code does the grouping: a gap of more than four days starts a new trip, and photos within 2 km share a stop. The language model only does the writing.</p>
-      <p class="acts"><a class="btn" href="https://github.com/sanjayn2096/wanderstories-mobile">App code</a><a class="btn line" href="https://github.com/sanjayn2096/wanderstories-backend">Backend code</a></p>
     </div>
     <figure><div class="phone" role="img" aria-label="WanderStories story screen, a written chapter about a day in Lisbon">
       <div class="screen" aria-hidden="true">
@@ -131,19 +134,19 @@
     <div class="job" id="homes">
       <div><h3>Homes.com</h3><p>Software Engineer II, Mobile<br>April to December 2025</p></div>
       <ul>
-        <li>Owned the AI search agent end to end: orchestration layer, RAG pipeline integration and prompt strategy.</li>
+        <li>Owned the AI search agent end to end, making home search results more relevant.</li>
         <li>Built Real Estate News for the Android app, bringing in search traffic and 10,000 more downloads than in previous months.</li>
-        <li>Set technical direction for AI in the app, using Jetpack Compose, Coroutines, Flows and MVI.</li>
+        <li>Set the technical direction for bringing AI features into the app.</li>
       </ul>
     </div>
     <div class="job" id="amazon">
       <div><h3>Amazon</h3><p>Software Development Engineer II<br>March 2020 to January 2025</p></div>
       <div>
-        <div class="figs"><p><b>50M+</b>TVs worldwide with the voice control for picture and sound that I led on Fire TV</p><p><b>3 weeks</b>to onboard an Android TV to FireOS, down from 3 months, with a Spring Boot and React platform</p><p><b>100+</b>internal teams using the notification SDK I engineered</p></div>
+        <div class="figs"><p><b>50M+</b>TVs worldwide with the voice control for picture and sound that I led on Fire TV</p><p><b>3 weeks</b>to onboard an Android TV to FireOS, down from 3 months, with a platform I architected</p><p><b>100+</b>internal teams using the notification SDK I engineered</p></div>
         <ul>
-          <li>Designed the startup orchestration framework for Amazon’s Android app, cutting launch time by about 500 ms.</li>
-          <li>Drove the move to MVVM for legacy FireOS apps, halving development cycle time.</li>
-          <li>Integrated ExoPlayer for USB video playback on TV, and served as Scrum Master.</li>
+          <li>Cut the launch time of Amazon’s Android app by about 500 ms.</li>
+          <li>Led the modernization of older FireOS apps, halving development cycle time.</li>
+          <li>Added video playback from USB drives on TV, and served as Scrum Master.</li>
         </ul>
       </div>
     </div>
@@ -156,28 +159,22 @@
 
 <section class="band">
   <div class="in one">
-    <h2>More agents and backends</h2>
+    <h2>More projects</h2>
     <div class="three">
       <article>
         <h3>Data Analytics Agent</h3>
         <p>Upload a CSV, Excel, JSON or Parquet file and get back a dashboard with charts and written insights.</p>
-        <p>Rules decide which charts are valid, and the model picks from that list by number. It can’t invent a column or compute a statistic.</p>
-        <p class="tech">Python, FastAPI, LangGraph, pandas, Plotly</p>
-        <a class="go" href="https://github.com/sanjayn2096/DataAnalyticsAgent">Data Analytics Agent code</a>
+        <p>It flags gaps in the data, and every figure is calculated from your file.</p>
       </article>
       <article>
         <h3>Reddit Problem Scout</h3>
         <p>Enter a topic and it finds the problems people complain about most on Reddit, ranked by how many seem affected.</p>
-        <p>Search, filtering, clustering and the web page all run in a single serverless function.</p>
-        <p class="tech">TypeScript, Supabase Edge Functions</p>
-        <a class="go" href="https://github.com/sanjayn2096/reddit-problem-scout">Problem Scout code</a>
+        <p>Each problem links to the original threads, so you can read what people said. Useful for finding product ideas.</p>
       </article>
       <article>
         <h3>Servoo</h3>
         <p>A restaurant point-of-sale app for taking orders and running the kitchen, designed for phones with modest hardware.</p>
-        <p>I designed and built the backend: a REST API for staff accounts, restaurants, menus and live order status.</p>
-        <p class="tech">Python, Flask</p>
-        <a class="go" href="https://github.com/sanjayn2096/ServooBackend">Servoo code</a>
+        <p>Staff can manage the menu, take orders and follow each one from the kitchen to the table.</p>
       </article>
     </div>
   </div>
