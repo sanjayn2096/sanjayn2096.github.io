@@ -7,7 +7,7 @@
     el, title: el.querySelector('.big'), panel: el.querySelector('.panel'), body: el.querySelector('.panel > .in')
   }));
   const still = matchMedia('(prefers-reduced-motion: reduce)');
-  let live = false, active = -1, printing = false, frame = 0;
+  let live = false, active = -1, shut = false, printing = false, frame = 0;
 
   // Height of the screen with the phone's address bar showing. It stays the same when the bar hides.
   const probe = document.createElement('div');
@@ -16,6 +16,17 @@
 
   const top = () => work.getBoundingClientRect().top + scrollY;
   const goTo = i => scrollTo({ top: top() + items[i].start + 2, behavior: 'smooth' });
+
+  // Marks the current project open, or closed if the visitor closed it by hand.
+  // Scrolling on to another project opens that one as usual.
+  function show(closed) {
+    shut = closed;
+    items.forEach((it, i) => {
+      const open = i === active && !shut;
+      it.el.classList.toggle('open', open);
+      it.title.firstChild.setAttribute('aria-expanded', open);
+    });
+  }
 
   function setLive(on) {
     if (on === live) return;
@@ -31,7 +42,7 @@
       const button = document.createElement('button');
       button.type = 'button';
       button.textContent = name;
-      button.onclick = () => goTo(i);
+      button.onclick = () => { if (i === active) show(!shut); else goTo(i); };
       it.title.replaceChildren(button);
     });
     if (!on) work.style.height = '';
@@ -66,10 +77,7 @@
     items.forEach((it, i) => { if (y >= it.start) now = i; });
     if (now !== active) {
       active = now;
-      items.forEach((it, i) => {
-        it.el.classList.toggle('open', i === now);
-        it.title.firstChild.setAttribute('aria-expanded', i === now);
-      });
+      show(false);
     }
     // A project taller than the screen moves with the scroll until all of it has been seen.
     const it = items[now];
@@ -84,6 +92,7 @@
   // Keyboard focus inside a project opens it and brings the focused link fully into view.
   items.forEach(it => it.panel.addEventListener('focusin', e => {
     if (!live) return;
+    if (it === items[active] && shut) show(false);
     const end = e.target.getBoundingClientRect().bottom - it.body.getBoundingClientRect().top + 24;
     const room = parseFloat(work.style.getPropertyValue('--room'));
     const shift = Math.min(it.extra, Math.max(0, end - room));
