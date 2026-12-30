@@ -9,6 +9,11 @@
   const still = matchMedia('(prefers-reduced-motion: reduce)');
   let live = false, active = -1, printing = false, frame = 0;
 
+  // Height of the screen with the phone's address bar showing. It stays the same when the bar hides.
+  const probe = document.createElement('div');
+  probe.style.cssText = 'position:absolute;top:0;width:0;height:100svh;visibility:hidden';
+  document.body.append(probe);
+
   const top = () => work.getBoundingClientRect().top + scrollY;
   const goTo = i => scrollTo({ top: top() + items[i].start + 2, behavior: 'smooth' });
 
@@ -33,7 +38,7 @@
   }
 
   function measure() {
-    setLive(!still.matches && !printing && innerHeight >= 560);
+    setLive(!still.matches && !printing && (probe.offsetHeight || innerHeight) >= 500);
     if (!live) return;
     const view = stage.clientHeight;
     const used = 40 + stage.firstElementChild.offsetHeight +
