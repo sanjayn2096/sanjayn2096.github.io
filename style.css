@@ -54,6 +54,7 @@ figure .shot{width:100%;box-shadow:0 16px 40px -24px #0008}
 .copy dl{border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr)}
 .copy dt,.copy dd{padding:14px 0;border-bottom:1px solid var(--line)}.copy dt{font-weight:600;padding-right:20px;line-height:1.4}
 .top{padding-bottom:0}.top .in{border-top:1px solid var(--line);padding-top:clamp(48px,6vw,80px)}.top+.band{padding-top:clamp(32px,4vw,56px)}
+.proj .big{max-width:1296px;margin:0 auto 20px}.proj .in{align-items:start}
 .rule,.top{padding-top:0}.rule .in{border-top:1px solid var(--line);padding-top:clamp(48px,6vw,80px)}
 .three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px clamp(28px,4vw,64px)}
 .three p{max-width:58ch}.skills dd{max-width:58ch}
@@ -80,4 +81,18 @@ body{font-size:16px;line-height:1.5}.band{padding-block:44px}.rule,.top{padding-
 .hero{grid-template-columns:minmax(0,1fr);gap:20px;padding-block:20px 48px}.intro{order:0}.me{width:112px;border-radius:50%}
 }
 @media(max-width:400px){header nav{gap:18px}}
+/* My Work while scrolling: scroll.js adds .live. Without it every project stays open. */
+.live .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:clip;display:flex;flex-direction:column;padding:24px max(5vw,16px) 16px}
+.live .stage>*{width:100%;max-width:1296px;margin-inline:auto;flex:none}
+.live .top,.live .top .in,.live .proj{padding:0;border:0;background:none}
+.live .top h2{font-size:clamp(28px,3vw,40px);padding-bottom:16px}
+.live .proj{border-top:1px solid var(--line)}
+.live .proj .big{margin:0;font-size:clamp(20px,2vw,27px);line-height:1.2}
+.big button{all:unset;box-sizing:border-box;width:100%;min-height:clamp(48px,7svh,64px);display:flex;align-items:center;justify-content:space-between;gap:16px;cursor:pointer;color:var(--soft);transition:color .3s}
+.big button:hover,.big button:focus-visible{color:var(--accent)}.big button:focus-visible{outline:3px solid var(--accent);outline-offset:-3px;border-radius:4px}
+.big button::after{content:"";width:16px;height:16px;flex:none;background:linear-gradient(currentColor 0 0) center/100% 2px no-repeat,linear-gradient(currentColor 0 0) center/2px 100% no-repeat;transition:background-size .4s}
+.open .big button{color:var(--ink)}.open .big button:hover{color:var(--accent)}.open .big button::after{background-size:100% 2px,2px 0}
+.live .panel{height:0;overflow:clip;transition:height .55s cubic-bezier(.3,.7,.2,1)}.live .open .panel{height:var(--room)}
+.live .panel>.in{padding:8px 0 28px;opacity:0;transition:opacity .25s;align-items:start}.live .open .panel>.in{opacity:1;transition:opacity .45s .12s}
+@media(min-width:1001px){.live .in .phone{zoom:var(--fit)}.live .web figure{width:calc(576px*var(--fit))}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

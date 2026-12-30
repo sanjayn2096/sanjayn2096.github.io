@@ -30,3 +30,6 @@ Sous Chef screens come from its Google Play listing. Odysseus screens are the re
 
 ## Content
 Say what each project does and show verified numbers. No code links or architecture.
+
+## Motion
+`scroll.js` pins My Work and opens one project at a time as the page scrolls; titles are buttons that jump to a project. With reduced motion, no JavaScript, very short screens or print, every project stays open.
